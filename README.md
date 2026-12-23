@@ -1,65 +1,67 @@
-# Тёмные темы для Telegram
+# Dark Themes for Telegram
 
-**Solarized Dark** — сине-бирюзовая тема. **GitHub Dark** — почти чёрная тема с зелёным акцентом. Обе доступны для Android и Telegram Desktop. Это неофициальные темы.
+**Solarized Dark** uses blue and teal tones. **GitHub Dark** pairs a near-black background with a green accent. Both are unofficial themes for Telegram on Android and Telegram Desktop.
 
-| Тема | Android | Telegram Desktop |
+| Theme | Android | Telegram Desktop |
 | --- | --- | --- |
-| Solarized Dark | [Скачать `.attheme`](android/Solarized%20Dark.attheme?raw=true) | [Скачать `.tdesktop-theme`](desktop/Solarized%20Dark.tdesktop-theme?raw=true) |
-| GitHub Dark | [Скачать `.attheme`](android/GitHub%20Dark.attheme?raw=true) | [Скачать `.tdesktop-theme`](desktop/GitHub%20Dark.tdesktop-theme?raw=true) |
+| Solarized Dark | [Download `.attheme`](android/Solarized%20Dark.attheme?raw=true) | [Download `.tdesktop-theme`](desktop/Solarized%20Dark.tdesktop-theme?raw=true) |
+| GitHub Dark | [Download `.attheme`](android/GitHub%20Dark.attheme?raw=true) | [Download `.tdesktop-theme`](desktop/GitHub%20Dark.tdesktop-theme?raw=true) |
 
-![Сравнение палитр Solarized Dark и GitHub Dark: список чатов и переписка](docs/preview.svg)
+Download all four themes in one ZIP from [GitHub Releases](https://github.com/it-publisher/telegram-themes/releases/latest).
 
-*Макет Telegram Desktop с цветами из готовых тем. Это не скриншот клиента.*
+![Solarized Dark and GitHub Dark side by side, showing the chat list and a conversation](docs/preview.svg)
 
-[Как установить](#установка) · [Как пересобрать](#пересборка) · [Лицензии тем и исходников](THIRD_PARTY.md) · [MIT для генераторов](LICENSE)
+*Telegram Desktop mockup using the colors from the generated themes. This is not a screenshot.*
+
+[Installation](#installation) · [Build from source](#build-from-source) · [Theme and upstream licenses](THIRD_PARTY.md) · [MIT license for the generators](LICENSE)
 
 ---
 
-## Что в папке
+## Project layout
 
 ```text
 telegram-themes/
-├── palettes/                 — палитры, общие для обеих платформ
-│   ├── solarized-dark.json   — Solarized (палитра herdr-темы solarized-dark)
-│   └── github-dark.json      — фирменные цвета GitHub (brand.github.com)
-├── themekit.py               — общий код: загрузка палитры, перевод цветов
+├── palettes/                 — shared palettes for both platforms
+│   ├── solarized-dark.json   — based on herdr's Solarized Dark palette
+│   └── github-dark.json      — GitHub brand colors (brand.github.com)
+├── themekit.py               — shared palette loading and color remapping
 ├── android/
-│   ├── build.py              — генератор .attheme
-│   ├── src/                  — night.attheme и ThemeColors.java из Telegram Android
+│   ├── build.py              — .attheme generator
+│   ├── src/                  — night.attheme and ThemeColors.java from Telegram Android
 │   ├── Solarized Dark.attheme
 │   └── GitHub Dark.attheme
 └── desktop/
-    ├── build.py              — генератор .tdesktop-theme
-    ├── src/                  — colors.palette и night.tdesktop-theme из Telegram Desktop
+    ├── build.py              — .tdesktop-theme generator
+    ├── src/                  — colors.palette and night.tdesktop-theme from Telegram Desktop
     ├── Solarized Dark.tdesktop-theme
     └── GitHub Dark.tdesktop-theme
 ```
 
-Точные версии исходников в `src/` указаны в [THIRD_PARTY.md](THIRD_PARTY.md).
+See [THIRD_PARTY.md](THIRD_PARTY.md) for the exact versions of the files in each `src/` directory.
 
 ---
 
-## Установка
+## Installation
 
 ### Android
 
-1. Отправь `.attheme` себе в «Избранное».
-2. На телефоне нажми на файл в чате.
-3. В предпросмотре нажми «Применить».
+1. Send the `.attheme` file to **Saved Messages**.
+2. On your phone, tap the file in the chat.
+3. Tap **Apply** in the preview.
 
 ### Desktop (macOS, Windows, Linux)
 
-1. Перетащи `.tdesktop-theme` в любой чат, например в «Избранное», и отправь.
-2. Нажми на файл в чате: откроется предпросмотр.
-3. Нажми «Применить тему».
+1. Drag the `.tdesktop-theme` file into a chat, such as **Saved Messages**, and send it.
+2. Click the file in the chat to open the preview.
+3. Click **Apply Theme**.
 
-Новая версия с тем же именем файла заменяет старую.
+Applying a new theme file with the same name replaces the previous version.
 
 ---
 
-## Пересборка
+## Build from source
 
-Нужен только Python 3, без сторонних библиотек. Запускай команды из корня проекта.
+You only need Python 3. There are no third-party dependencies. Run these commands from the project root:
 
 ```bash
 python3 android/build.py                                  # Solarized Dark
@@ -69,94 +71,94 @@ python3 desktop/build.py                                  # Solarized Dark
 python3 desktop/build.py --palette palettes/github-dark.json
 ```
 
-Готовый файл называется по полю `name` палитры и сохраняется в папке платформы.
+By default, each generator names the output after the palette's `name` and saves it in the platform directory.
 
-### Параметры
+### Options
 
-У обоих генераторов параметры одинаковые.
+Both generators accept the same options:
 
-| Параметр | По умолчанию | Что делает |
-|---|---|---|
-| `--palette путь.json` | `palettes/solarized-dark.json` | Палитра темы |
-| `--accent #rrggbb` | `accent` из палитры | Цвет кнопок, ссылок, счётчиков, переключателей |
-| `--out путь` | `<name из палитры>.attheme` / `.tdesktop-theme` | Куда сохранить. Имя файла становится названием темы в Telegram |
-| `--src папка` | `android/src` / `desktop/src` | Исходники Telegram |
+| Option | Default | Purpose |
+| --- | --- | --- |
+| `--palette path.json` | `palettes/solarized-dark.json` | Theme palette |
+| `--accent #rrggbb` | The palette's `accent` | Accent color for buttons, links, badges, and toggles |
+| `--out path` | Palette name plus `.attheme` or `.tdesktop-theme` | Output path. Telegram uses the filename as the theme name. |
+| `--src directory` | `android/src` or `desktop/src` | Directory containing the upstream Telegram files |
 
-### Пример
+### Example
 
 ```bash
-# Solarized с оранжевым акцентом для Desktop
+# Solarized with an orange accent for Desktop
 python3 desktop/build.py --accent '#cb4b16' --out 'Solarized Orange.tdesktop-theme'
 ```
 
 ---
 
-## Палитра
+## Palette format
 
-Все цвета — `#rrggbb`. Если цвет записан неверно или роль отсутствует, генератор остановится и назовёт ошибочное поле.
+All colors use `#rrggbb`. If a required color is missing or invalid, the generator reports a palette error.
 
-| Поле | Что это |
-|---|---|
-| `name` | Название темы и имя файла |
-| `neutrals.deep`, `deep2` | Темнее фона: разделы настроек, панель папок в Desktop |
-| `neutrals.bg` | Фон списка чатов и чата |
-| `neutrals.chrome` | Шапки, входящие пузыри, панель ввода |
-| `neutrals.raised`, `border`, `selected` | Приподнятые элементы и наведение, рамки, выделение |
-| `neutrals.dim`, `muted`, `fg` | Подсказки, даты, превью сообщений — от тусклого к яркому |
-| `neutrals.fg_em` | Основной текст: имена, сообщения, заголовки |
-| `neutrals.light` | Текст в исходящих пузырях, светлые оверлеи |
-| `accent` | Акцент |
-| `on_accent` | Текст и иконки на акцентных кнопках и счётчиках |
-| `on_color` | Текст и иконки на прочих цветных плашках: аватары, вложения, медиа |
-| `out_bubble` | Исходящий пузырь |
-| `check` | Галочки прочтения в списке чатов |
-| `counter_muted` | Счётчик заглушённых чатов (необязательно, по умолчанию `neutrals.dim`) |
-| `colors.*` | Цвета, на которые раскладываются цветные элементы Telegram по оттенку, и цвета имён в группах |
-| `avatars.*` | Фоны аватаров (`yellow` нужен только Desktop) |
-| `attach.*` | Кружки в меню вложений (только Android) |
-| `code.*` | Подсветка синтаксиса в блоках кода |
+| Field | Purpose |
+| --- | --- |
+| `name` | Theme name and default filename |
+| `neutrals.deep`, `deep2` | Surfaces darker than the main background, such as settings sections and the Desktop folder sidebar |
+| `neutrals.bg` | Chat list and conversation background |
+| `neutrals.chrome` | Headers, incoming bubbles, and the message composer |
+| `neutrals.raised`, `border`, `selected` | Raised surfaces and hover states, borders, and selections |
+| `neutrals.dim`, `muted`, `fg` | Hints, timestamps, and message previews, from dim to bright |
+| `neutrals.fg_em` | Primary text: names, messages, and headings |
+| `neutrals.light` | Text in outgoing bubbles and light overlays |
+| `accent` | Accent color |
+| `on_accent` | Text and icons on accent-colored buttons and badges |
+| `on_color` | Text and icons on other colored surfaces, such as avatars, attachments, and media |
+| `out_bubble` | Outgoing bubble background |
+| `check` | Read check marks in the chat list |
+| `counter_muted` | Unread badge for muted chats (optional, defaults to `neutrals.dim`) |
+| `colors.*` | Target colors for hue remapping and sender names in group chats |
+| `avatars.*` | Avatar backgrounds (`yellow` is needed only on Desktop) |
+| `attach.*` | Attachment menu icon backgrounds (Android only) |
+| `code.*` | Syntax highlighting in code blocks |
 
-### Новая тема
+### Create a theme
 
-1. Скопируй палитру: `cp palettes/github-dark.json palettes/my-theme.json`.
-2. Поменяй `name` и цвета.
-3. Собери для обеих платформ:
+1. Copy a palette: `cp palettes/github-dark.json palettes/my-theme.json`.
+2. Edit its `name` and colors.
+3. Build it for both platforms:
 
 ```bash
 python3 android/build.py --palette palettes/my-theme.json
 python3 desktop/build.py --palette palettes/my-theme.json
 ```
 
-⚠️ Генераторы только для тёмных тем: нейтральные цвета должны идти от тёмного (`deep`) к светлому (`light`). Если акцент яркий, как зелёный у GitHub, ставь тёмный `on_accent`, иначе текст на кнопках не прочитать.
+The generators are designed for dark themes. Keep neutral colors ordered from dark (`deep`) to light (`light`). For a bright accent like GitHub Dark's green, choose a dark `on_accent` so button text stays readable.
 
 ---
 
-## Как устроены генераторы
+## How the generators work
 
-1. Берут встроенную тёмную тему Telegram своей платформы и переводят её цвета в палитру (`themekit.py`):
-   - серые раскладываются по шкале `neutrals` по яркости;
-   - цветные заменяются ближайшим по оттенку цветом из `colors`;
-   - детали внутри исходящих пузырей (время, галочки, имена) становятся светлым тоном пузыря.
-2. Добавляют ключи, которых нет в тёмной теме Telegram, из полного списка цветов платформы: `ThemeColors.java` для Android, `colors.palette` для Desktop.
-3. Применяют ручные переопределения (`OVERRIDES` и `ALPHA_OVERRIDES` в `build.py` каждой платформы).
-4. Desktop дополнительно разрешает ссылки вида `ключ: другойКлюч;` после переопределений и кладёт в архив `background.png` 1×1 цвета фона — это обои чата.
+1. Start with each platform's built-in Telegram Night theme and remap its colors to the palette in `themekit.py`:
+   - Neutral colors are mapped along the `neutrals` scale by lightness.
+   - Saturated colors are mapped by hue to palette colors.
+   - Timestamps, check marks, and names in outgoing bubbles are tinted with a lighter shade of the bubble color.
+2. Add missing keys from the platform's full color list: `ThemeColors.java` on Android and `colors.palette` on Desktop.
+3. Apply the manual overrides in `OVERRIDES` and `ALPHA_OVERRIDES` in each platform's `build.py`.
+4. On Desktop, resolve references such as `key: otherKey;` after applying overrides, then add a 1×1 `background.png` in the background color as chat wallpaper.
 
-### Как поправить конкретный цвет
+### Change a specific color
 
-- **Для одной темы** — поменяй роль в её палитре.
-- **Для всех тем одной платформы** — поправь ключ в `OVERRIDES` нужного `build.py`. Названия говорящие:
-  - Android: `chat_outBubble` — исходящий пузырь, `glass_tabUnselected` — неактивные иконки нижней панели;
-  - Desktop: `msgOutBg` — исходящий пузырь, `dialogsBgActive` — выбранный чат, `sideBarBg` — панель папок.
+- **For one theme:** Edit the corresponding role in its palette.
+- **For all themes on one platform:** Edit the key in `OVERRIDES` in the platform's `build.py`.
+  - Android: `chat_outBubble` controls the outgoing bubble, and `glass_tabUnselected` controls inactive bottom bar icons.
+  - Desktop: `msgOutBg` controls the outgoing bubble, `dialogsBgActive` controls the selected chat, and `sideBarBg` controls the folder sidebar.
 
-После правки пересобери тему и заново примени её в Telegram.
+After making a change, rebuild the theme and apply it again in Telegram.
 
-💡 Готовый `.attheme` хранит цвета десятичными ARGB-числами, а `.tdesktop-theme` — это zip-архив. Править цвета удобнее в палитре, а не в готовых файлах.
+An `.attheme` file stores colors as decimal ARGB values, and a `.tdesktop-theme` file is a ZIP archive. Edit the palette rather than the generated files.
 
 ---
 
-## Обновление исходников Telegram
+## Update the upstream Telegram files
 
-Запускай команды из корня проекта. Здесь указаны версии, с которыми собраны готовые темы. Для обновления подставь новый коммит Android или тег Desktop и запиши их в [THIRD_PARTY.md](THIRD_PARTY.md).
+Run these commands from the project root. The examples use the versions used to build the bundled themes. To update them, replace the Android commit or Desktop tag and record the new versions in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ### Android
 
@@ -169,7 +171,7 @@ curl -fL "$BASE/java/org/telegram/ui/ActionBar/ThemeColors.java" -o android/src/
 
 ### Desktop
 
-Подставь в `TAG` версию из «Настройки → О программе».
+Set `TAG` to the Desktop version you want to target. You can check your installed version in Telegram's settings.
 
 ```bash
 TAG=v7.4.4
@@ -178,12 +180,12 @@ LIB_UI=$(gh api "repos/telegramdesktop/tdesktop/contents/Telegram/lib_ui?ref=$TA
   curl -fL "https://raw.githubusercontent.com/telegramdesktop/tdesktop/$TAG/Telegram/Resources/night.tdesktop-theme" -o desktop/src/night.tdesktop-theme
 ```
 
-Без `gh` коммит `lib_ui` можно посмотреть на GitHub: `telegramdesktop/tdesktop` → нужный тег → папка `Telegram/lib_ui`.
+Without `gh`, open the relevant tag in [telegramdesktop/tdesktop](https://github.com/telegramdesktop/tdesktop) and follow the `Telegram/lib_ui` submodule link to find the pinned commit.
 
-После обновления пересобери темы. Если генератор Desktop упадёт с `override for unknown key`, проверь, не переименовал ли Telegram ключ, и обнови `OVERRIDES`.
+Rebuild the themes after updating. If the Desktop generator reports `override for unknown key`, check whether Telegram renamed or removed the key and update `OVERRIDES`.
 
-## Публикация релиза
+## Publish a release
 
-Прикрепи к GitHub Release четыре готовых файла из `android/` и `desktop/`, тексты лицензий и уведомления из `licenses/`. В описании релиза укажи [условия распространения тем](THIRD_PARTY.md) и дай ссылку на исходники по тегу релиза, чтобы каждую тему можно было пересобрать.
+Attach the four generated themes from `android/` and `desktop/` to the GitHub release. Include a ZIP with the original filenames and the license texts and notices from `licenses/`. Telegram uses the filename as the theme name, and GitHub may replace spaces in individual asset filenames with dots.
 
-Сохрани исходные имена файлов: в Telegram имя файла становится названием темы. Ссылки в начале README ведут напрямую на файлы в репозитории и не зависят от релиза.
+In the release notes, link to the [theme licenses](THIRD_PARTY.md) and to the source at the release tag so that users can rebuild each theme. The download links at the top of this README point directly to the repository files and do not depend on a release.

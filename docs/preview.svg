@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 326" width="960" height="326" role="img" aria-labelledby="title desc">
-  <title id="title">Solarized Dark и GitHub Dark</title>
-  <desc id="desc">Макеты Telegram Desktop: список чатов, панель ввода и пузыри сообщений в двух палитрах.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 326" width="960" height="326" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Solarized Dark and GitHub Dark</title>
+  <desc id="desc">Two Telegram Desktop mockups showing the chat list, message composer, and message bubbles in each palette.</desc>
   <style>
     .solarized {
       --bg:#002b36; --rail:#00212b; --chrome:#073642; --line:#0e4350;
@@ -43,7 +43,7 @@
         <rect x="16" y="107" width="27" height="28" rx="6" fill="var(--chrome)"/>
         <path class="icon" stroke="var(--accent)" d="M24 116h4l2 2h6v8H23v-10z"/>
         <rect x="47" y="62" width="114" height="43" fill="var(--chrome)"/>
-        <text x="58" y="88" class="strong">Чаты</text>
+        <text x="58" y="88" class="strong">Chats</text>
         <circle cx="143" cy="82" r="4" class="icon" stroke="var(--muted)"/>
         <path d="m146 85 3 3" class="icon" stroke="var(--muted)"/>
         <rect x="47" y="106" width="114" height="48" fill="var(--active)"/>
@@ -51,33 +51,33 @@
         <circle cx="65" cy="176" r="11" fill="var(--avatar-a)"/>
         <circle cx="65" cy="223" r="11" fill="var(--avatar-b)"/>
         <g text-anchor="middle">
-          <text x="65" y="133" style="fill:var(--on-avatar)" class="small strong">М</text>
-          <text x="65" y="180" style="fill:var(--on-avatar)" class="small strong">А</text>
-          <text x="65" y="227" style="fill:var(--on-avatar)" class="small strong">Д</text>
+          <text x="65" y="133" style="fill:var(--on-avatar)" class="small strong">M</text>
+          <text x="65" y="180" style="fill:var(--on-avatar)" class="small strong">A</text>
+          <text x="65" y="227" style="fill:var(--on-avatar)" class="small strong">D</text>
         </g>
-        <text x="82" y="126" class="strong light">Маша</text>
-        <text x="82" y="142" style="fill:var(--active-detail)" class="small">Да, нравится!</text>
-        <text x="82" y="173" class="strong">Алекс</text>
-        <text x="82" y="189" class="small muted">Спасибо!</text>
+        <text x="82" y="126" class="strong light">Maya</text>
+        <text x="82" y="142" style="fill:var(--active-detail)" class="small">Love it!</text>
+        <text x="82" y="173" class="strong">Alex</text>
+        <text x="82" y="189" class="small muted">Thanks!</text>
         <circle cx="146" cy="185" r="7" fill="var(--accent)"/>
         <text x="146" y="188.5" text-anchor="middle" style="fill:var(--on-accent)" class="small strong">2</text>
-        <text x="82" y="220" class="strong">Дизайн</text>
-        <text x="82" y="236" class="small muted">Новая палитра</text>
+        <text x="82" y="220" class="strong">Design</text>
+        <text x="82" y="236" class="small muted">New palette</text>
         <rect x="162" y="62" width="296" height="43" fill="var(--chrome)"/>
-        <text x="175" y="81" class="strong">Маша</text>
-        <text x="175" y="95" style="fill:var(--accent)" class="small">в сети</text>
+        <text x="175" y="81" class="strong">Maya</text>
+        <text x="175" y="95" style="fill:var(--accent)" class="small">online</text>
         <path d="M440 76v16" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray=".1 6"/>
-        <text x="310" y="127" class="small muted" text-anchor="middle">Сегодня</text>
+        <text x="310" y="127" class="small muted" text-anchor="middle">Today</text>
         <rect x="174" y="139" width="202" height="43" rx="11" fill="var(--chrome)"/>
-        <text x="185" y="157">Как тебе новая тема?</text>
+        <text x="185" y="157">Like the new theme?</text>
         <text x="365" y="173" text-anchor="end" class="small muted">14:09</text>
         <rect x="234" y="193" width="212" height="54" rx="11" fill="var(--out)"/>
-        <text x="246" y="212" class="light">Да, нравится!</text>
-        <text x="246" y="229" class="light">Особенно цвет акцента.</text>
+        <text x="246" y="212" class="light">Love it!</text>
+        <text x="246" y="229" class="light">Especially the accent color.</text>
         <text x="426" y="239" text-anchor="end" style="fill:var(--out-detail)" class="small">14:10</text>
         <path class="icon" stroke="var(--out-detail)" d="m429 236 2 2 4-4m-1 4 4-4"/>
         <rect x="162" y="270" width="296" height="38" fill="var(--chrome)"/>
-        <text x="175" y="294" class="muted">Сообщение…</text>
+        <text x="175" y="294" class="muted">Message…</text>
         <path fill="var(--accent)" d="m428 289 17-7-5 15-4-5-4 3 1-5 8-5-10 4z"/>
         <path d="M161.5 62v246" stroke="var(--line)"/>
       </g>
