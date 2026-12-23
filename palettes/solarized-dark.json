@@ -1,0 +1,58 @@
+{
+  "name": "Solarized Dark",
+  "neutrals": {
+    "deep": "#00212b",
+    "deep2": "#002731",
+    "bg": "#002b36",
+    "chrome": "#073642",
+    "raised": "#0a3f4d",
+    "border": "#0e4350",
+    "selected": "#2c4f59",
+    "dim": "#586e75",
+    "muted": "#657b83",
+    "fg": "#839496",
+    "fg_em": "#93a1a1",
+    "light": "#eee8d5"
+  },
+  "on_accent": "#fdf6e3",
+  "on_color": "#fdf6e3",
+  "out_bubble": "#10506d",
+  "accent": "#268bd2",
+  "colors": {
+    "red": "#dc322f",
+    "orange": "#cb4b16",
+    "yellow": "#b58900",
+    "green": "#859900",
+    "cyan": "#2aa198",
+    "blue": "#268bd2",
+    "violet": "#6c71c4",
+    "magenta": "#d33682"
+  },
+  "check": "#2aa198",
+  "avatars": {
+    "red": "#dc322f",
+    "orange": "#cb4b16",
+    "violet": "#6c71c4",
+    "green": "#859900",
+    "cyan": "#2aa198",
+    "blue": "#268bd2",
+    "pink": "#d33682",
+    "yellow": "#b58900",
+    "saved": "#268bd2"
+  },
+  "code": {
+    "keyword": "#859900",
+    "constant": "#2aa198",
+    "function": "#268bd2",
+    "string": "#2aa198",
+    "number": "#d33682",
+    "comment": "#586e75"
+  },
+  "attach": {
+    "gallery": "#268bd2",
+    "audio": "#dc322f",
+    "contact": "#b58900",
+    "location": "#859900",
+    "poll": "#b58900"
+  }
+}
